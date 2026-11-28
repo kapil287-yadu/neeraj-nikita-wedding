@@ -61,14 +61,26 @@ if (!html.includes('wa.me/919694786363') || !html.includes('wa.me/918824446601')
 }
 console.log('✓ All 3 contact numbers and WhatsApp buttons validated.');
 
-// 7. Check developer credit in footer: Designed & Developed by Kapil Yaduvanshi with email
+// 7. Check developer signature card in footer
 if (!html.includes('Kapil Yaduvanshi')) {
   throw new Error('Missing Kapil Yaduvanshi developer credit');
+}
+if (!html.includes('CRAFTED WITH CARE')) {
+  throw new Error('Missing "CRAFTED WITH CARE" overline badge');
+}
+if (!html.includes('B.Tech | Computer Science &amp; Engineering') && !html.includes('B.Tech | Computer Science & Engineering')) {
+  throw new Error('Missing B.Tech | Computer Science & Engineering credentials');
+}
+if (!html.includes('Designed &amp; developed with love, creativity and code.') && !html.includes('Designed & developed with love, creativity and code.')) {
+  throw new Error('Missing statement "Designed & developed with love, creativity and code."');
+}
+if (!html.includes('Making moments memorable through technology.')) {
+  throw new Error('Missing tagline "Making moments memorable through technology."');
 }
 if (!html.includes('yaduvanshikapil287@gmail.com')) {
   throw new Error('Missing developer email yaduvanshikapil287@gmail.com in footer');
 }
-console.log('✓ Footer credit validated: Designed & Developed by Kapil Yaduvanshi with email.');
+console.log('✓ Developer signature card validated: Kapil Yaduvanshi, B.Tech CSE, statement, tagline & email.');
 
 // 8. Check JS script
 const js = fs.readFileSync(path.join(projectDir, 'script.js'), 'utf8');
