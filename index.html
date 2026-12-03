@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- Primary Meta Tags -->
-  <title>NIRAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण</title>
-  <meta name="title" content="NIRAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण">
+  <title>NEERAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण</title>
+  <meta name="title" content="NEERAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण">
   <meta name="description" content="A Celebration of Love, Togetherness &amp; Forever. Join us on Saturday, 12 December 2026 at Tulsi Marriage Garden, Jaipur.">
   <meta name="theme-color" content="#48243F">
 
   <!-- Open Graph / Facebook / WhatsApp Preview (1200x630) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://neeraj-nikita-wedding.vercel.app/">
-  <meta property="og:site_name" content="NIRAJ &amp; NIKITA Wedding Invitation">
-  <meta property="og:title" content="NIRAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण">
+  <meta property="og:site_name" content="NEERAJ &amp; NIKITA Wedding Invitation">
+  <meta property="og:title" content="NEERAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण">
   <meta property="og:description" content="A Celebration of Love, Togetherness &amp; Forever. Join us on Saturday, 12 December 2026 at Tulsi Marriage Garden, Jaipur.">
   <meta property="og:image" content="https://neeraj-nikita-wedding.vercel.app/images/og-preview.jpg">
   <meta property="og:image:secure_url" content="https://neeraj-nikita-wedding.vercel.app/images/og-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="NIRAJ &amp; NIKITA Wedding Invitation">
+  <meta property="og:image:alt" content="NEERAJ &amp; NIKITA Wedding Invitation">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://neeraj-nikita-wedding.vercel.app/">
-  <meta name="twitter:title" content="NIRAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण">
+  <meta name="twitter:title" content="NEERAJ &amp; NIKITA ❤️ Wedding Invitation | विवाह निमंत्रण">
   <meta name="twitter:description" content="A Celebration of Love, Togetherness &amp; Forever. Join us on Saturday, 12 December 2026 at Tulsi Marriage Garden, Jaipur.">
   <meta name="twitter:image" content="https://neeraj-nikita-wedding.vercel.app/images/og-preview.jpg">
 
@@ -60,6 +60,9 @@
   <!-- Production Inlined Stylesheet (Instant Zero-FOUC Paint On Vercel) -->
   
   
+  <!-- Production Inlined Stylesheet (Instant Zero-FOUC Paint On Vercel) -->
+  
+
   <!-- Production Inlined Stylesheet (Instant Zero-FOUC Paint On Vercel) -->
   
 
@@ -3142,6 +3145,442 @@ img {
   }
 }
 
+/* ==========================================================================
+   1B. STORYBOOK INVITATION REVEAL SEQUENCE (AFTER ROYAL GATE OPENS)
+   ========================================================================== */
+.storybook-reveal-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #471429 0%, #270917 58%, #13040B 100%);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+  padding: 20px;
+}
+
+.storybook-reveal-stage.is-active {
+  display: flex;
+  opacity: 1;
+}
+
+.storybook-reveal-stage.reveal-fadeout {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.reveal-amber-backdrop {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 224, 148, 0.34) 0%, rgba(198, 120, 90, 0.16) 38%, transparent 70%);
+  pointer-events: none;
+  animation: warmAmberBreath 4s ease-in-out infinite;
+}
+
+@keyframes warmAmberBreath {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.reveal-particles-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.reveal-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DD 0%, #E8C068 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(246, 223, 159, 0.75);
+  animation: revealParticleDrift linear infinite;
+}
+
+@keyframes revealParticleDrift {
+  0% { transform: translateY(20px) scale(0.5); opacity: 0; }
+  25% { opacity: 0.9; }
+  80% { opacity: 0.75; }
+  100% { transform: translateY(-90px) scale(1.15); opacity: 0; }
+}
+
+.reveal-center-theatre {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 390px;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+/* ---- Invitation Card & Ornate Royal Envelope Assembly ---- */
+.reveal-envelope-assembly {
+  position: relative;
+  width: 300px;
+  height: 205px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+  transition: opacity 0.7s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storybook-reveal-stage.phase-card .reveal-envelope-assembly,
+.storybook-reveal-stage.phase-envelope .reveal-envelope-assembly {
+  opacity: 1;
+  transform: translateY(10px) scale(1);
+}
+
+.storybook-reveal-stage.phase-couple .reveal-envelope-assembly {
+  opacity: 0;
+  transform: translateY(36px) scale(0.86);
+  transition: opacity 0.55s ease, transform 0.65s ease;
+  pointer-events: none;
+}
+
+.envelope-glow-aura {
+  position: absolute;
+  inset: -38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 155, 0.45) 0%, rgba(198, 161, 91, 0.14) 55%, transparent 75%);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.8s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+
+.storybook-reveal-stage.phase-envelope .envelope-glow-aura {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.envelope-body-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #4E162B 0%, #340B1B 100%);
+  border: 1.5px solid rgba(198, 161, 91, 0.65);
+  border-radius: 12px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.68), inset 0 0 24px rgba(198, 161, 91, 0.14);
+  z-index: 1;
+}
+
+/* Card emerges smoothly forward, then glides inside/above envelope opening */
+.reveal-invitation-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 12px;
+  bottom: 12px;
+  background: linear-gradient(160deg, #FFFDF8 0%, #FAF0DF 100%);
+  border: 1.5px solid #C6A15B;
+  border-radius: 10px;
+  padding: 8px;
+  z-index: 2;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.48), 0 0 24px rgba(246, 223, 159, 0.35);
+  transform: translateY(-68px) scale(0.96) rotateX(10deg);
+  opacity: 0;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.storybook-reveal-stage.phase-card .reveal-invitation-card {
+  opacity: 1;
+  transform: translateY(-62px) scale(1.06) rotateX(0deg);
+}
+
+.storybook-reveal-stage.phase-envelope .reveal-invitation-card {
+  opacity: 1;
+  transform: translateY(-48px) scale(1);
+}
+
+.reveal-card-border {
+  height: 100%;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 12px;
+}
+
+.reveal-card-shloka {
+  font-family: var(--font-hindi);
+  font-size: 0.78rem;
+  color: #7A2340;
+  font-weight: 700;
+}
+
+.reveal-card-ornament {
+  font-size: 0.72rem;
+  color: #C6A15B;
+  letter-spacing: 3px;
+  margin: 2px 0 4px;
+}
+
+.reveal-card-names {
+  font-family: var(--font-cinzel);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #48182E;
+  letter-spacing: 1px;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.reveal-card-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: #7B4A38;
+  margin: 2px 0 6px;
+}
+
+.reveal-card-date {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #541C32;
+  background: rgba(198, 161, 91, 0.22);
+  border: 1px solid rgba(198, 161, 91, 0.5);
+  border-radius: 20px;
+  padding: 3px 12px;
+}
+
+.reveal-card-city {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: #6B4D57;
+  margin: 5px 0 0;
+  letter-spacing: 0.5px;
+}
+
+.envelope-pocket-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, #5F1D36 49.5%, transparent 50%),
+    linear-gradient(205deg, #54172E 49.5%, transparent 50%),
+    linear-gradient(0deg, #4A1327 0%, #641F39 62%, transparent 62.5%);
+  border: 1.5px solid rgba(198, 161, 91, 0.65);
+  box-shadow: inset 0 -10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.envelope-pocket-trim {
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(232, 208, 158, 0.32);
+  border-radius: 9px;
+}
+
+.envelope-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 112px;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  z-index: 4;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.envelope-flap-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #6E223F 0%, #481226 100%);
+  border-top: 2px solid #C6A15B;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.envelope-wax-seal {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FCE8AC 0%, #C6A15B 58%, #8A641E 100%);
+  border: 1.5px solid #FFF3CD;
+  color: #380E21;
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 14px rgba(246, 223, 159, 0.55);
+  transition: opacity 0.3s ease;
+}
+
+.storybook-reveal-stage.phase-envelope .envelope-top-flap {
+  transform: rotateX(172deg);
+  z-index: 0;
+}
+
+.storybook-reveal-stage.phase-envelope .envelope-wax-seal {
+  opacity: 0;
+}
+
+/* ---- Whimsical Hand-Painted Storybook Couple Swinging ---- */
+.reveal-storybook-couple {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(28px) scale(0.88);
+  transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.storybook-reveal-stage.phase-couple .reveal-storybook-couple {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.storybook-arch-vignette {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storybook-couple-svg {
+  width: min(310px, 82vw);
+  height: auto;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+}
+
+.couple-swing-group {
+  transform-origin: 160px 36px;
+  animation: coupleGentleSwing 3.2s ease-in-out infinite;
+}
+
+@keyframes coupleGentleSwing {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.2deg); }
+}
+
+.sb-floating-heart {
+  transform-origin: 158px 109px;
+  animation: heartSoftFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes heartSoftFloat {
+  0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.78; }
+  50% { transform: translateY(-5px) scale(1.12); opacity: 1; }
+}
+
+.storybook-couple-caption {
+  text-align: center;
+  margin-top: -6px;
+}
+
+.sb-caption-names {
+  font-family: var(--font-cinzel);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #FFF7EA;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7), 0 0 18px rgba(232, 198, 123, 0.45);
+}
+
+.sb-caption-date {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--antique-gold-light);
+  letter-spacing: 0.8px;
+  margin-top: 2px;
+}
+
+.reveal-skip-btn {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(36, 9, 22, 0.72);
+  border: 1px solid rgba(232, 208, 158, 0.45);
+  color: var(--antique-gold-light);
+  border-radius: 24px;
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.4s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.storybook-reveal-stage.phase-card .reveal-skip-btn,
+.storybook-reveal-stage.phase-envelope .reveal-skip-btn,
+.storybook-reveal-stage.phase-couple .reveal-skip-btn {
+  opacity: 0.88;
+}
+
+.reveal-skip-btn:hover {
+  opacity: 1;
+  background: rgba(84, 28, 50, 0.9);
+  color: #FFFFFF;
+}
+
+@media (max-width: 480px) {
+  .reveal-envelope-assembly {
+    width: 272px;
+    height: 186px;
+  }
+  .reveal-card-names {
+    font-size: 1.2rem;
+  }
+  .sb-caption-names {
+    font-size: 1.32rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-amber-backdrop,
+  .reveal-particle,
+  .couple-swing-group,
+  .sb-floating-heart,
+  .gold-sparkle-dot,
+  .emblem-tap-cta {
+    animation: none !important;
+  }
+  .palace-door,
+  .reveal-envelope-assembly,
+  .reveal-invitation-card,
+  .envelope-top-flap,
+  .reveal-storybook-couple,
+  .storybook-reveal-stage {
+    transition: opacity 0.25s ease !important;
+  }
+}
+
   </style>
 </head>
 <body class="welcome-locked">
@@ -3253,7 +3692,7 @@ img {
           <div class="emblem-sacred-om">॥ श्री गणेशाय नमः ॥</div>
           <div class="emblem-flourish-top">❦ ✦ ❦</div>
           
-          <h1 class="emblem-names-title">NIRAJ &amp; NIKITA</h1>
+          <h1 class="emblem-names-title">NEERAJ &amp; NIKITA</h1>
           
           <div class="emblem-subtitle">WEDDING INVITATION</div>
           <div class="emblem-date-badge">12 DECEMBER 2026</div>
@@ -3274,6 +3713,189 @@ img {
   </div>
 
   <!-- ==============================================
+       1B. STORYBOOK INVITATION REVEAL SEQUENCE
+       ============================================== -->
+  <div id="storybook-reveal-stage" class="storybook-reveal-stage" aria-hidden="true">
+    <div class="reveal-amber-backdrop"></div>
+    <div class="reveal-particles-wrap" id="reveal-particles-wrap"></div>
+
+    <div class="reveal-center-theatre">
+      <!-- Phase 1 & 2: Invitation Card + Ornate Royal Envelope -->
+      <div class="reveal-envelope-assembly" id="reveal-envelope-assembly">
+        <div class="envelope-glow-aura"></div>
+        <div class="envelope-body-back"></div>
+
+        <!-- Emerging / Unfolding Royal Invitation Card -->
+        <div class="reveal-invitation-card" id="reveal-invitation-card">
+          <div class="reveal-card-border">
+            <span class="reveal-card-shloka">॥ श्री गणेशाय नमः ॥</span>
+            <div class="reveal-card-ornament">❦ ✦ ❦</div>
+            <h2 class="reveal-card-names">Neeraj &amp; Nikita</h2>
+            <p class="reveal-card-sub">Wedding Invitation</p>
+            <div class="reveal-card-date">12 December 2026</div>
+            <p class="reveal-card-city">Jaipur, Rajasthan</p>
+          </div>
+        </div>
+
+        <div class="envelope-pocket-front">
+          <div class="envelope-pocket-trim"></div>
+        </div>
+
+        <div class="envelope-top-flap" id="envelope-top-flap">
+          <div class="envelope-flap-inner"></div>
+          <div class="envelope-wax-seal">N&amp;N</div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Whimsical Hand-Painted Storybook Couple Swinging Together -->
+      <div class="reveal-storybook-couple" id="reveal-storybook-couple">
+        <div class="storybook-arch-vignette">
+          <svg class="storybook-couple-svg" viewBox="0 0 320 280" width="320" height="280" role="img" aria-label="Neeraj and Nikita wedding illustration">
+            <defs>
+              <radialGradient id="sbWarmAura" cx="50%" cy="48%" r="50%">
+                <stop offset="0%" stop-color="#FFE7A6" stop-opacity="0.72"/>
+                <stop offset="55%" stop-color="#D98A6C" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#3B0F23" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sbGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F6DF9F"/>
+                <stop offset="50%" stop-color="#C6A15B"/>
+                <stop offset="100%" stop-color="#9A7228"/>
+              </linearGradient>
+              <linearGradient id="sbSeatWood" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7A341C"/>
+                <stop offset="100%" stop-color="#45190A"/>
+              </linearGradient>
+              <linearGradient id="sbSherwani" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF9EF"/>
+                <stop offset="100%" stop-color="#EBD7B7"/>
+              </linearGradient>
+              <linearGradient id="sbLehenga" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#9B233D"/>
+                <stop offset="100%" stop-color="#5B1126"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Storybook Warm Aura & Starry Arch -->
+            <circle cx="160" cy="145" r="128" fill="url(#sbWarmAura)"/>
+            <path d="M52,250 L52,128 C52,58 268,58 268,128 L268,250" fill="none" stroke="url(#sbGoldGrad)" stroke-width="2" stroke-dasharray="4 3" opacity="0.75"/>
+            <path d="M62,250 L62,130 C62,70 258,70 258,130 L258,250" fill="none" stroke="#F6DF9F" stroke-width="1" opacity="0.45"/>
+
+            <!-- Twinkling Stars & Floating Sparkles -->
+            <circle cx="88" cy="72" r="2" fill="#FFF2C2" opacity="0.9"/>
+            <circle cx="232" cy="70" r="2.2" fill="#FFF2C2" opacity="0.9"/>
+            <circle cx="70" cy="128" r="1.5" fill="#F9D58B" opacity="0.8"/>
+            <circle cx="248" cy="120" r="1.8" fill="#F9D58B" opacity="0.8"/>
+            <path d="M160 22 L163 29 L170 32 L163 35 L160 42 L157 35 L150 32 L157 29 Z" fill="#F6DF9F" opacity="0.95"/>
+
+            <!-- Swing Top Crossbar & Lanterns -->
+            <line x1="88" y1="36" x2="232" y2="36" stroke="url(#sbGoldGrad)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="88" cy="36" r="4" fill="#F6DF9F"/>
+            <circle cx="232" cy="36" r="4" fill="#F6DF9F"/>
+
+            <!-- Gently Swinging Floral Jhula & Couple -->
+            <g class="couple-swing-group">
+              <!-- Hanging Garland Ropes -->
+              <line x1="98" y1="36" x2="98" y2="214" stroke="#E8C67B" stroke-width="2.5"/>
+              <line x1="222" y1="36" x2="222" y2="214" stroke="#E8C67B" stroke-width="2.5"/>
+
+              <!-- Marigold & Rose Blossoms along ropes -->
+              <circle cx="98" cy="64" r="5" fill="#F39C3D"/>
+              <circle cx="98" cy="78" r="4.5" fill="#E87A90"/>
+              <circle cx="98" cy="92" r="5" fill="#F7B74A"/>
+              <circle cx="98" cy="146" r="4.5" fill="#F39C3D"/>
+              <circle cx="98" cy="160" r="5" fill="#E87A90"/>
+              <circle cx="98" cy="174" r="4.5" fill="#F7B74A"/>
+
+              <circle cx="222" cy="64" r="5" fill="#F39C3D"/>
+              <circle cx="222" cy="78" r="4.5" fill="#E87A90"/>
+              <circle cx="222" cy="92" r="5" fill="#F7B74A"/>
+              <circle cx="222" cy="146" r="4.5" fill="#F39C3D"/>
+              <circle cx="222" cy="160" r="5" fill="#E87A90"/>
+              <circle cx="222" cy="174" r="4.5" fill="#F7B74A"/>
+
+              <!-- Groom (Left) -->
+              <g class="sb-groom">
+                <!-- Sherwani Torso & Stole -->
+                <path d="M110,162 C110,148 148,148 148,162 L152,208 L106,208 Z" fill="url(#sbSherwani)" stroke="#C6A15B" stroke-width="1.2"/>
+                <path d="M126,154 L132,154 L132,208 L126,208 Z" fill="#C6A15B" opacity="0.45"/>
+                <!-- Maroon Royal Dupatta / Stole -->
+                <path d="M112,156 C120,174 134,186 146,192 L144,200 C130,192 118,180 108,164 Z" fill="#8A1E3D" opacity="0.92"/>
+                <!-- Head & Ears -->
+                <circle cx="129" cy="134" r="18" fill="#F5C7A5"/>
+                <!-- Hair -->
+                <path d="M111,131 C111,116 147,116 147,131 C142,123 116,123 111,131 Z" fill="#2A1715"/>
+                <!-- Royal Turban / Safah with Kalgi -->
+                <path d="M108,125 C108,108 150,108 150,125 C142,121 116,121 108,125 Z" fill="#D87D7B" stroke="#C6A15B" stroke-width="1.2"/>
+                <path d="M111,120 C122,113 137,113 147,120" fill="none" stroke="#F6DF9F" stroke-width="1.5"/>
+                <path d="M127,111 C124,99 133,96 135,109" fill="#F6DF9F" stroke="#C6A15B" stroke-width="1"/>
+                <circle cx="131" cy="113" r="3" fill="#B82548"/>
+                <!-- Joyful Anime/Storybook Eyes, Blush & Smile -->
+                <path d="M119,134 Q122,130 125,134" fill="none" stroke="#3A1E1B" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M133,134 Q136,130 139,134" fill="none" stroke="#3A1E1B" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="118" cy="139" rx="3.2" ry="1.8" fill="#E88B8B" opacity="0.55"/>
+                <ellipse cx="140" cy="139" rx="3.2" ry="1.8" fill="#E88B8B" opacity="0.55"/>
+                <path d="M125,141 Q129,145 133,141" fill="none" stroke="#7A2A2A" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Groom Garland -->
+                <path d="M118,154 Q129,170 140,154" fill="none" stroke="#F6B951" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M119,155 Q129,169 139,155" fill="none" stroke="#E56B7A" stroke-width="1.3" stroke-dasharray="2 3"/>
+              </g>
+
+              <!-- Bride (Right) -->
+              <g class="sb-bride">
+                <!-- Flowing Blush Veil / Dupatta behind -->
+                <path d="M174,122 C196,120 212,148 216,206 L168,206 Z" fill="#F2B8C6" opacity="0.55"/>
+                <!-- Crimson & Gold Bridal Lehenga -->
+                <path d="M168,162 C168,149 204,149 204,162 L214,209 L160,209 Z" fill="url(#sbLehenga)" stroke="#E8C67B" stroke-width="1.2"/>
+                <path d="M162,202 L212,202" stroke="#F6DF9F" stroke-width="2.5"/>
+                <!-- Bridal Hair & Jasmine Gajra -->
+                <circle cx="198" cy="138" r="9" fill="#231211"/>
+                <path d="M193,130 C201,131 206,138 202,145" fill="none" stroke="#FFF9F1" stroke-width="3" stroke-dasharray="3 2" stroke-linecap="round"/>
+                <!-- Head -->
+                <circle cx="186" cy="136" r="17" fill="#FAD2B4"/>
+                <!-- Hair front -->
+                <path d="M169,134 C169,117 203,117 203,134 C196,125 188,124 186,129 C184,124 176,125 169,134 Z" fill="#231211"/>
+                <!-- Blush Veil Draping & Maang Tikka -->
+                <path d="M170,126 C180,115 196,116 205,128" fill="none" stroke="#F6DF9F" stroke-width="2"/>
+                <line x1="186" y1="120" x2="186" y2="127" stroke="#F6DF9F" stroke-width="1.3"/>
+                <circle cx="186" cy="128" r="2.2" fill="#F6DF9F"/>
+                <!-- Joyful Eyes, Bindi, Blush & Smile -->
+                <circle cx="186" cy="132.5" r="1.2" fill="#B81D3A"/>
+                <path d="M176,136 Q179,132 182,136" fill="none" stroke="#3A1E1B" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M190,136 Q193,132 196,136" fill="none" stroke="#3A1E1B" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="175" cy="141" rx="3.2" ry="1.8" fill="#E88B8B" opacity="0.6"/>
+                <ellipse cx="197" cy="141" rx="3.2" ry="1.8" fill="#E88B8B" opacity="0.6"/>
+                <path d="M182,143 Q186,147 190,143" fill="none" stroke="#8C263B" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Bride Garland -->
+                <path d="M175,155 Q186,170 197,155" fill="none" stroke="#F6B951" stroke-width="3" stroke-linecap="round"/>
+                <path d="M176,156 Q186,169 196,156" fill="none" stroke="#E56B7A" stroke-width="1.3" stroke-dasharray="2 3"/>
+              </g>
+
+              <!-- Joined Hands & Floating Subtle Heart -->
+              <circle cx="158" cy="184" r="4" fill="#F5C7A5"/>
+              <path d="M158,108 C158,104 152,102 152,107 C152,111 158,115 158,115 C158,115 164,111 164,107 C164,102 158,104 158,108 Z" fill="#F29CB0" class="sb-floating-heart"/>
+
+              <!-- Wooden & Gold Jhula Seat -->
+              <rect x="86" y="208" width="148" height="11" rx="5.5" fill="url(#sbSeatWood)" stroke="url(#sbGoldGrad)" stroke-width="1.6"/>
+              <path d="M98,219 Q160,231 222,219" fill="none" stroke="#E8C67B" stroke-width="1.8" stroke-dasharray="3 4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="storybook-couple-caption">
+          <div class="sb-caption-names">Neeraj &amp; Nikita</div>
+          <div class="sb-caption-date">12 December 2026 • Shubh Vivah</div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="reveal-skip-btn" class="reveal-skip-btn" aria-label="Continue to invitation">
+      <span>Enter Invitation</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <!-- ==============================================
        2. TOP NAVIGATION BAR (CONSISTENT BILINGUAL)
        ============================================== -->
   <header class="wedding-header" id="wedding-header">
@@ -3281,7 +3903,7 @@ img {
       <a href="#hero" class="brand-monogram-wrap">
         <span class="brand-monogram">N &amp; N</span>
         <div class="brand-title-stack">
-          <span class="en-brand">NIRAJ &amp; NIKITA</span>
+          <span class="en-brand">NEERAJ &amp; NIKITA</span>
           <span class="hi-brand">नीरज संग निकिता</span>
         </div>
       </a>
@@ -3354,7 +3976,7 @@ img {
           <span class="hi-shubh">|| शुभ विवाह ||</span>
         </div>
 
-        <h1 class="hero-couple-title">NIRAJ &amp; NIKITA</h1>
+        <h1 class="hero-couple-title">NEERAJ &amp; NIKITA</h1>
 
         <!-- Wedding Invitation | विवाह निमंत्रण -->
         <div class="hero-invitation-badge">
@@ -3465,7 +4087,7 @@ img {
             <div class="portrait-img-box">
               <img 
                 src="images/groom.jpg?v=20261121" 
-                alt="Niraj - The Groom" 
+                alt="Neeraj - The Groom" 
                 class="portrait-img" 
                 loading="eager"
                 onerror="this.onerror=null; this.src='images/groom-portrait.jpg?v=20261121';"
@@ -3479,7 +4101,7 @@ img {
               <span class="hi-role">दूल्हा</span>
             </div>
             <h3 class="person-title-bilingual">
-              <span class="en-name">Niraj</span>
+              <span class="en-name">Neeraj</span>
               <span class="sep">|</span>
               <span class="hi-name">नीरज</span>
             </h3>
@@ -3528,7 +4150,7 @@ img {
         <div class="together-media">
           <img 
             src="images/couple.jpg?v=20261121" 
-            alt="Niraj and Nikita" 
+            alt="Neeraj and Nikita" 
             class="together-img" 
             loading="eager"
             onerror="this.onerror=null; this.src='images/couple-rings.jpg?v=20261121';"
@@ -3637,7 +4259,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Tel Mandap Ceremony', '2026-12-10T10:00:00', '2026-12-10T12:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Tel Mandap Ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Tel Mandap Ceremony', '2026-12-10T10:00:00', '2026-12-10T12:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Tel Mandap Ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3667,7 +4289,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Khanamati Magar Ceremony', '2026-12-10T18:00:00', '2026-12-10T21:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Khanamati Magar ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Khanamati Magar Ceremony', '2026-12-10T18:00:00', '2026-12-10T21:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Khanamati Magar ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3715,7 +4337,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Haldi Ceremony', '2026-12-11T10:00:00', '2026-12-11T13:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Haldi Ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Haldi Ceremony', '2026-12-11T10:00:00', '2026-12-11T13:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Haldi Ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3745,7 +4367,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Chak Ceremony', '2026-12-11T14:00:00', '2026-12-11T15:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Chak Ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Chak Ceremony', '2026-12-11T14:00:00', '2026-12-11T15:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Chak Ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3775,7 +4397,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Mahila Sangeet', '2026-12-11T15:00:00', '2026-12-11T19:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Mahila Sangeet for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Mahila Sangeet', '2026-12-11T15:00:00', '2026-12-11T19:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Mahila Sangeet for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3805,7 +4427,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Bhat Ceremony', '2026-12-11T21:00:00', '2026-12-11T23:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Bhat Ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Bhat Ceremony', '2026-12-11T21:00:00', '2026-12-11T23:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Bhat Ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3853,7 +4475,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Lagan-Tika Ceremony', '2026-12-12T11:00:00', '2026-12-12T13:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Lagan-Tika ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Lagan-Tika Ceremony', '2026-12-12T11:00:00', '2026-12-12T13:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Lagan-Tika ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3883,7 +4505,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Preetibhoj Wedding Feast', '2026-12-12T19:15:00', '2026-12-12T23:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Preetibhoj Wedding Feast for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Preetibhoj Wedding Feast', '2026-12-12T19:15:00', '2026-12-12T23:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Preetibhoj Wedding Feast for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3913,7 +4535,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action" onclick="addToCalendar('Baraat Prasthan', '2026-12-12T20:00:00', '2026-12-12T22:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Baraat procession for Niraj & Nikita')">
+                <button class="btn-cal-action" onclick="addToCalendar('Baraat Prasthan', '2026-12-12T20:00:00', '2026-12-12T22:30:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Baraat procession for Neeraj & Nikita')">
                   <span class="btn-en">Add to Calendar</span>
                   <span class="btn-hi">कैलेंडर में जोड़ें</span>
                 </button>
@@ -3943,7 +4565,7 @@ img {
                 <span class="venue-pill">Tulsi Marriage Garden, Jaipur | तुलसी मैरिज गार्डन</span>
               </div>
               <div class="tile-action-col">
-                <button class="btn-cal-action primary-cal" onclick="addToCalendar('Panigrahan Sanskar Wedding Vows', '2026-12-12T22:30:00', '2026-12-13T03:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Panigrahan Sanskar Wedding Ceremony for Niraj & Nikita')">
+                <button class="btn-cal-action primary-cal" onclick="addToCalendar('Panigrahan Sanskar Wedding Vows', '2026-12-12T22:30:00', '2026-12-13T03:00:00', 'Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India', 'Panigrahan Sanskar Wedding Ceremony for Neeraj & Nikita')">
                   <span class="btn-en">Add Wedding</span>
                   <span class="btn-hi">विवाह जोड़ें</span>
                 </button>
@@ -4175,7 +4797,7 @@ img {
   <footer class="wedding-footer">
     <div class="footer-inner text-center">
       <div class="footer-om">॥ श्री गणेशाय नमः ॥</div>
-      <h2 class="footer-names">NIRAJ &amp; NIKITA</h2>
+      <h2 class="footer-names">NEERAJ &amp; NIKITA</h2>
       <p class="footer-dates">
         <span>Saturday, 12 December 2026</span>
         <span>•</span>
@@ -4248,6 +4870,9 @@ img {
   <!-- Production Inlined Interactive Logic -->
   
 
+  <!-- Production Inlined Interactive Logic -->
+  
+
   <!-- External Script Fallbacks (Relative & Absolute) -->
   <script src="script.js?v=20261121"></script>
   <script src="/script.js?v=20261121"></script>
@@ -4255,10 +4880,14 @@ img {
   <!-- Production Inlined Interactive Logic -->
   <script id="royal-wedding-script">
 /**
- * NIRAJ & NIKITA ROYAL WEDDING - INTERACTIVE JAVASCRIPT
+ * NEERAJ & NIKITA ROYAL WEDDING - INTERACTIVE JAVASCRIPT
  * Royal Rajasthani Palace Experience • 10 - 12 December 2026 | Jaipur, Rajasthan
  * Designed & Developed by Kapil Yaduvanshi (yaduvanshikapil287@gmail.com)
  */
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initAudioExperience();
@@ -4356,40 +4985,111 @@ function updateMusicUI(isPlaying) {
 
 
 /* ==========================================================================
-   2. ROYAL RAJASTHANI PALACE GATE OPENING ANIMATION
+   2. ROYAL RAJASTHANI PALACE GATE + STORYBOOK INVITATION REVEAL SEQUENCE
    ========================================================================== */
 let isGateOpened = false;
+let isRevealFinished = false;
+const revealTimers = [];
+
+function scrollToDec12Events() {
+  const dec12Cluster = document.querySelector('.day-cluster-group[data-cluster="day-3"]');
+  if (!dec12Cluster) return;
+
+  dec12Cluster.style.display = 'block';
+  const header = document.getElementById('wedding-header');
+  const headerHeight = header ? header.getBoundingClientRect().height : 70;
+  const targetTop = dec12Cluster.getBoundingClientRect().top + window.scrollY - headerHeight - 14;
+
+  window.scrollTo({
+    top: Math.max(0, targetTop),
+    left: 0,
+    behavior: 'instant'
+  });
+}
 
 function initRoyalPalaceGate() {
   const gateScreen = document.getElementById('welcome-gateway');
+  const revealStage = document.getElementById('storybook-reveal-stage');
+  const skipBtn = document.getElementById('reveal-skip-btn');
   const tapCta = document.getElementById('emblem-tap-cta');
   const body = document.body;
 
   generatePalaceSparks();
+  generateRevealParticles();
 
   if (!gateScreen) return;
 
-  function openRoyalGate(e) {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function clearRevealTimers() {
+    while (revealTimers.length) {
+      clearTimeout(revealTimers.pop());
+    }
+  }
+
+  function finishRevealTransition() {
+    if (isRevealFinished) return;
+    isRevealFinished = true;
+    clearRevealTimers();
+
+    // Unlock scroll and position visitor cleanly at 12 December 2026 events behind fading curtain
+    body.classList.remove('welcome-locked');
+    scrollToDec12Events();
+
+    gateScreen.classList.add('gate-hidden');
+    if (revealStage) {
+      revealStage.classList.add('reveal-fadeout');
+    }
+
+    setTimeout(() => {
+      gateScreen.style.display = 'none';
+      if (revealStage) {
+        revealStage.style.display = 'none';
+      }
+      // Start polished automatic scrolling smoothly from 12 Dec events
+      startAutoScroll();
+    }, prefersReducedMotion ? 250 : 620);
+  }
+
+  function openRoyalGate() {
     if (isGateOpened) return;
     isGateOpened = true;
 
     // Start background music immediately upon user interaction
     startDevotionalMusic();
 
-    // Trigger 3D door swing, golden light radiance and emblem dissolve
+    // Respect reduced motion accessibility preference
+    if (prefersReducedMotion || !revealStage) {
+      gateScreen.classList.add('gate-opening');
+      revealTimers.push(setTimeout(finishRevealTransition, 350));
+      return;
+    }
+
+    // 1. Existing royal palace doors swing open + prepare storybook stage behind doors
     gateScreen.classList.add('gate-opening');
+    revealStage.classList.add('is-active');
 
-    // Smooth transition: doors swing open for ~1.6s, then screen fades out
-    setTimeout(() => {
-      body.classList.remove('welcome-locked');
+    // 2. Doors open -> fade out gate & show emerging wedding invitation card
+    revealTimers.push(setTimeout(() => {
       gateScreen.classList.add('gate-hidden');
+      revealStage.classList.add('phase-card');
+    }, 1150));
 
-      setTimeout(() => {
-        gateScreen.style.display = 'none';
-        // Start polished slow automatic scrolling right after gate transition
-        startAutoScroll();
-      }, 400);
-    }, 1600);
+    // 3. Hide gate DOM & unfold card into ornate opening royal envelope with golden glow
+    revealTimers.push(setTimeout(() => {
+      gateScreen.style.display = 'none';
+      revealStage.classList.add('phase-envelope');
+    }, 2050));
+
+    // 4. Reveal whimsical storybook-style animated couple gently swinging together
+    revealTimers.push(setTimeout(() => {
+      revealStage.classList.add('phase-couple');
+    }, 3050));
+
+    // 5. Transition smoothly into website landing at 12 December 2026 events section
+    revealTimers.push(setTimeout(() => {
+      finishRevealTransition();
+    }, 4750));
   }
 
   // Tapping anywhere on the gate or the TAP TO OPEN text triggers opening
@@ -4397,7 +5097,14 @@ function initRoyalPalaceGate() {
   if (tapCta) {
     tapCta.addEventListener('click', (e) => {
       e.stopPropagation();
-      openRoyalGate(e);
+      openRoyalGate();
+    });
+  }
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      finishRevealTransition();
     });
   }
 }
@@ -4422,6 +5129,25 @@ function generatePalaceSparks() {
   }
 }
 
+function generateRevealParticles() {
+  const container = document.getElementById('reveal-particles-wrap');
+  if (!container) return;
+
+  const count = window.innerWidth < 768 ? 14 : 24;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('span');
+    p.className = 'reveal-particle';
+    const size = Math.random() * 4 + 2.2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = (Math.random() * 75 + 18) + '%';
+    p.style.animationDelay = (Math.random() * 3.5) + 's';
+    p.style.animationDuration = (Math.random() * 3.5 + 4) + 's';
+    container.appendChild(p);
+  }
+}
+
 
 /* ==========================================================================
    3. POLISHED AUTOMATIC SCROLL — HOLD TO PAUSE & SWIPE TO RESUME
@@ -4432,8 +5158,8 @@ let isManualInteracting = false;
 let resumeTimeoutId = null;
 let autoScrollRafId = null;
 let autoScrollAccumulator = 0;
-// 25 - 35 pixels per second: ~0.50 px per frame at 60fps = 30 px/sec
-const AUTO_SCROLL_SPEED = 0.50;
+// Slightly faster (~18% faster than 0.50 px/frame = ~35.4 px/sec at 60fps)
+const AUTO_SCROLL_SPEED = 0.59;
 
 function initAutoScrollHoldToPause() {
   // Respect reduced-motion accessibility preference
@@ -4443,8 +5169,8 @@ function initAutoScrollHoldToPause() {
 
   // HOLD TO PAUSE: Pressing & holding a finger anywhere on content pauses immediately
   const onHoldStart = (e) => {
-    // Never interfere with interactive controls (buttons, links, inputs, maps, audio)
-    if (e.target && e.target.closest && e.target.closest('a, button, input, iframe, select, textarea, .nav-item, #music-toggle-btn')) {
+    // Never interfere with interactive controls or entrance overlays
+    if (e.target && e.target.closest && e.target.closest('a, button, input, iframe, select, textarea, .nav-item, #music-toggle-btn, #welcome-gateway, #storybook-reveal-stage')) {
       return;
     }
     isHoldingFinger = true;
@@ -4488,8 +5214,8 @@ function initAutoScrollHoldToPause() {
   window.addEventListener('wheel', onManualSwipe, { passive: true });
   window.addEventListener('touchmove', onManualSwipe, { passive: true });
 
-  // Prevent auto-scroll disruption during explicit button / nav navigation
-  document.querySelectorAll('.nav-item, .btn-contact-action, .schedule-tab-btn, .btn-explore-invitation').forEach(el => {
+  // Navigation items and buttons should pause temporarily
+  document.querySelectorAll('.nav-item, .btn-contact-action, .filter-btn, .btn-explore-invitation').forEach(el => {
     el.addEventListener('click', () => {
       isManualInteracting = true;
       if (resumeTimeoutId) clearTimeout(resumeTimeoutId);
@@ -4607,24 +5333,28 @@ function initLiveCountdown() {
    5. WEDDING SCHEDULE DAY-WISE FILTER TABS
    ========================================================================== */
 function initScheduleFilters() {
-  const tabs = document.querySelectorAll('.schedule-tab-btn');
-  const dayGroups = document.querySelectorAll('.schedule-day-group');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const dayClusters = document.querySelectorAll('.day-cluster-group');
 
-  if (!tabs.length || !dayGroups.length) return;
+  if (!filterBtns.length || !dayClusters.length) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+  // Preserve chronological all-dates visibility by default
+  dayClusters.forEach(cluster => {
+    cluster.style.display = 'block';
+  });
 
-      const targetDay = tab.getAttribute('data-day');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetFilter = btn.getAttribute('data-filter');
 
-      dayGroups.forEach(group => {
-        if (targetDay === 'all' || group.getAttribute('data-day') === targetDay) {
-          group.style.display = 'block';
-          group.classList.add('tab-fade-in');
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      dayClusters.forEach(cluster => {
+        if (targetFilter === 'all' || cluster.getAttribute('data-cluster') === targetFilter) {
+          cluster.style.display = 'block';
         } else {
-          group.style.display = 'none';
+          cluster.style.display = 'none';
         }
       });
     });
@@ -4672,61 +5402,61 @@ window.addToCalendar = function(title, startISO, endISO, location, details) {
 window.downloadAllEventsICS = function() {
   const events = [
     {
-      title: "Tel Mandap Ceremony - Niraj & Nikita Wedding",
+      title: "Tel Mandap Ceremony - Neeraj & Nikita Wedding",
       desc: "Traditional Tel Mandap ceremony at Tulsi Marriage Garden, Jaipur",
       start: "20261210T100000",
       end: "20261210T120000"
     },
     {
-      title: "Khanamati Magar / Khamani - Niraj & Nikita Wedding",
+      title: "Khanamati Magar / Khamani - Neeraj & Nikita Wedding",
       desc: "Khanamati Magar ritual and celebratory dinner",
       start: "20261210T180000",
       end: "20261210T210000"
     },
     {
-      title: "Haldi Ceremony - Niraj & Nikita Wedding",
+      title: "Haldi Ceremony - Neeraj & Nikita Wedding",
       desc: "Turmeric blessings and celebratory rituals",
       start: "20261211T100000",
       end: "20261211T130000"
     },
     {
-      title: "Chak Ceremony - Niraj & Nikita Wedding",
+      title: "Chak Ceremony - Neeraj & Nikita Wedding",
       desc: "Chak auspicious ritual",
       start: "20261211T140000",
       end: "20261211T150000"
     },
     {
-      title: "Mahila Sangeet - Niraj & Nikita Wedding",
+      title: "Mahila Sangeet - Neeraj & Nikita Wedding",
       desc: "Musical dance and celebratory evening",
       start: "20261211T150000",
       end: "20261211T190000"
     },
     {
-      title: "Bhat Ceremony - Niraj & Nikita Wedding",
+      title: "Bhat Ceremony - Neeraj & Nikita Wedding",
       desc: "Grand maternal family welcoming and traditional gifts ceremony",
       start: "20261211T210000",
       end: "20261211T233000"
     },
     {
-      title: "Lagan-Tika - Niraj & Nikita Wedding",
+      title: "Lagan-Tika - Neeraj & Nikita Wedding",
       desc: "Formal auspicious tilak ceremony between families",
       start: "20261212T110000",
       end: "20261212T133000"
     },
     {
-      title: "Preetibhoj / Wedding Feast - Niraj & Nikita Wedding",
+      title: "Preetibhoj / Wedding Feast - Neeraj & Nikita Wedding",
       desc: "Royal wedding feast honoring all esteemed guests",
       start: "20261212T191500",
       end: "20261212T233000"
     },
     {
-      title: "Baraat Prasthan - Niraj & Nikita Wedding",
+      title: "Baraat Prasthan - Neeraj & Nikita Wedding",
       desc: "Grand wedding procession with royal music and fanfare",
       start: "20261212T200000",
       end: "20261212T223000"
     },
     {
-      title: "Panigrahan Sanskar (Wedding Vows) - Niraj & Nikita",
+      title: "Panigrahan Sanskar (Wedding Vows) - Neeraj & Nikita",
       desc: "Sacred Saat Phere around holy Agni at auspicious Muhurat",
       start: "20261212T223000",
       end: "20261213T030000"
@@ -4735,11 +5465,11 @@ window.downloadAllEventsICS = function() {
 
   const venueLoc = "Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India";
 
-  let icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Niraj Nikita Wedding//IN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n";
+  let icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Neeraj Nikita Wedding//IN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n";
 
   events.forEach((ev, idx) => {
     icsContent += "BEGIN:VEVENT\r\n";
-    icsContent += `UID:wedding-event-${idx + 1}-202612@nirajnikita.com\r\n`;
+    icsContent += `UID:wedding-event-${idx + 1}-202612@neerajnikita.com\r\n`;
     icsContent += `DTSTAMP:20261121T120000Z\r\n`;
     icsContent += `DTSTART;TZID=Asia/Kolkata:${ev.start}\r\n`;
     icsContent += `DTEND;TZID=Asia/Kolkata:${ev.end}\r\n`;
@@ -4755,7 +5485,7 @@ window.downloadAllEventsICS = function() {
   const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
   const link = document.createElement('a');
   link.href = window.URL.createObjectURL(blob);
-  link.setAttribute('download', 'Niraj_Nikita_Wedding_Schedule_2026.ics');
+  link.setAttribute('download', 'Neeraj_Nikita_Wedding_Schedule_2026.ics');
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

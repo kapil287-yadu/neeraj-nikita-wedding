@@ -1,8 +1,12 @@
 /**
- * NIRAJ & NIKITA ROYAL WEDDING - INTERACTIVE JAVASCRIPT
+ * NEERAJ & NIKITA ROYAL WEDDING - INTERACTIVE JAVASCRIPT
  * Royal Rajasthani Palace Experience • 10 - 12 December 2026 | Jaipur, Rajasthan
  * Designed & Developed by Kapil Yaduvanshi (yaduvanshikapil287@gmail.com)
  */
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initAudioExperience();
@@ -100,40 +104,111 @@ function updateMusicUI(isPlaying) {
 
 
 /* ==========================================================================
-   2. ROYAL RAJASTHANI PALACE GATE OPENING ANIMATION
+   2. ROYAL RAJASTHANI PALACE GATE + STORYBOOK INVITATION REVEAL SEQUENCE
    ========================================================================== */
 let isGateOpened = false;
+let isRevealFinished = false;
+const revealTimers = [];
+
+function scrollToDec12Events() {
+  const dec12Cluster = document.querySelector('.day-cluster-group[data-cluster="day-3"]');
+  if (!dec12Cluster) return;
+
+  dec12Cluster.style.display = 'block';
+  const header = document.getElementById('wedding-header');
+  const headerHeight = header ? header.getBoundingClientRect().height : 70;
+  const targetTop = dec12Cluster.getBoundingClientRect().top + window.scrollY - headerHeight - 14;
+
+  window.scrollTo({
+    top: Math.max(0, targetTop),
+    left: 0,
+    behavior: 'instant'
+  });
+}
 
 function initRoyalPalaceGate() {
   const gateScreen = document.getElementById('welcome-gateway');
+  const revealStage = document.getElementById('storybook-reveal-stage');
+  const skipBtn = document.getElementById('reveal-skip-btn');
   const tapCta = document.getElementById('emblem-tap-cta');
   const body = document.body;
 
   generatePalaceSparks();
+  generateRevealParticles();
 
   if (!gateScreen) return;
 
-  function openRoyalGate(e) {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function clearRevealTimers() {
+    while (revealTimers.length) {
+      clearTimeout(revealTimers.pop());
+    }
+  }
+
+  function finishRevealTransition() {
+    if (isRevealFinished) return;
+    isRevealFinished = true;
+    clearRevealTimers();
+
+    // Unlock scroll and position visitor cleanly at 12 December 2026 events behind fading curtain
+    body.classList.remove('welcome-locked');
+    scrollToDec12Events();
+
+    gateScreen.classList.add('gate-hidden');
+    if (revealStage) {
+      revealStage.classList.add('reveal-fadeout');
+    }
+
+    setTimeout(() => {
+      gateScreen.style.display = 'none';
+      if (revealStage) {
+        revealStage.style.display = 'none';
+      }
+      // Start polished automatic scrolling smoothly from 12 Dec events
+      startAutoScroll();
+    }, prefersReducedMotion ? 250 : 620);
+  }
+
+  function openRoyalGate() {
     if (isGateOpened) return;
     isGateOpened = true;
 
     // Start background music immediately upon user interaction
     startDevotionalMusic();
 
-    // Trigger 3D door swing, golden light radiance and emblem dissolve
+    // Respect reduced motion accessibility preference
+    if (prefersReducedMotion || !revealStage) {
+      gateScreen.classList.add('gate-opening');
+      revealTimers.push(setTimeout(finishRevealTransition, 350));
+      return;
+    }
+
+    // 1. Existing royal palace doors swing open + prepare storybook stage behind doors
     gateScreen.classList.add('gate-opening');
+    revealStage.classList.add('is-active');
 
-    // Smooth transition: doors swing open for ~1.6s, then screen fades out
-    setTimeout(() => {
-      body.classList.remove('welcome-locked');
+    // 2. Doors open -> fade out gate & show emerging wedding invitation card
+    revealTimers.push(setTimeout(() => {
       gateScreen.classList.add('gate-hidden');
+      revealStage.classList.add('phase-card');
+    }, 1150));
 
-      setTimeout(() => {
-        gateScreen.style.display = 'none';
-        // Start polished slow automatic scrolling right after gate transition
-        startAutoScroll();
-      }, 400);
-    }, 1600);
+    // 3. Hide gate DOM & unfold card into ornate opening royal envelope with golden glow
+    revealTimers.push(setTimeout(() => {
+      gateScreen.style.display = 'none';
+      revealStage.classList.add('phase-envelope');
+    }, 2050));
+
+    // 4. Reveal whimsical storybook-style animated couple gently swinging together
+    revealTimers.push(setTimeout(() => {
+      revealStage.classList.add('phase-couple');
+    }, 3050));
+
+    // 5. Transition smoothly into website landing at 12 December 2026 events section
+    revealTimers.push(setTimeout(() => {
+      finishRevealTransition();
+    }, 4750));
   }
 
   // Tapping anywhere on the gate or the TAP TO OPEN text triggers opening
@@ -141,7 +216,14 @@ function initRoyalPalaceGate() {
   if (tapCta) {
     tapCta.addEventListener('click', (e) => {
       e.stopPropagation();
-      openRoyalGate(e);
+      openRoyalGate();
+    });
+  }
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      finishRevealTransition();
     });
   }
 }
@@ -166,6 +248,25 @@ function generatePalaceSparks() {
   }
 }
 
+function generateRevealParticles() {
+  const container = document.getElementById('reveal-particles-wrap');
+  if (!container) return;
+
+  const count = window.innerWidth < 768 ? 14 : 24;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('span');
+    p.className = 'reveal-particle';
+    const size = Math.random() * 4 + 2.2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = (Math.random() * 75 + 18) + '%';
+    p.style.animationDelay = (Math.random() * 3.5) + 's';
+    p.style.animationDuration = (Math.random() * 3.5 + 4) + 's';
+    container.appendChild(p);
+  }
+}
+
 
 /* ==========================================================================
    3. POLISHED AUTOMATIC SCROLL — HOLD TO PAUSE & SWIPE TO RESUME
@@ -176,8 +277,8 @@ let isManualInteracting = false;
 let resumeTimeoutId = null;
 let autoScrollRafId = null;
 let autoScrollAccumulator = 0;
-// 25 - 35 pixels per second: ~0.50 px per frame at 60fps = 30 px/sec
-const AUTO_SCROLL_SPEED = 0.50;
+// Slightly faster (~18% faster than 0.50 px/frame = ~35.4 px/sec at 60fps)
+const AUTO_SCROLL_SPEED = 0.59;
 
 function initAutoScrollHoldToPause() {
   // Respect reduced-motion accessibility preference
@@ -187,8 +288,8 @@ function initAutoScrollHoldToPause() {
 
   // HOLD TO PAUSE: Pressing & holding a finger anywhere on content pauses immediately
   const onHoldStart = (e) => {
-    // Never interfere with interactive controls (buttons, links, inputs, maps, audio)
-    if (e.target && e.target.closest && e.target.closest('a, button, input, iframe, select, textarea, .nav-item, #music-toggle-btn')) {
+    // Never interfere with interactive controls or entrance overlays
+    if (e.target && e.target.closest && e.target.closest('a, button, input, iframe, select, textarea, .nav-item, #music-toggle-btn, #welcome-gateway, #storybook-reveal-stage')) {
       return;
     }
     isHoldingFinger = true;
@@ -232,8 +333,8 @@ function initAutoScrollHoldToPause() {
   window.addEventListener('wheel', onManualSwipe, { passive: true });
   window.addEventListener('touchmove', onManualSwipe, { passive: true });
 
-  // Prevent auto-scroll disruption during explicit button / nav navigation
-  document.querySelectorAll('.nav-item, .btn-contact-action, .schedule-tab-btn, .btn-explore-invitation').forEach(el => {
+  // Navigation items and buttons should pause temporarily
+  document.querySelectorAll('.nav-item, .btn-contact-action, .filter-btn, .btn-explore-invitation').forEach(el => {
     el.addEventListener('click', () => {
       isManualInteracting = true;
       if (resumeTimeoutId) clearTimeout(resumeTimeoutId);
@@ -351,24 +452,28 @@ function initLiveCountdown() {
    5. WEDDING SCHEDULE DAY-WISE FILTER TABS
    ========================================================================== */
 function initScheduleFilters() {
-  const tabs = document.querySelectorAll('.schedule-tab-btn');
-  const dayGroups = document.querySelectorAll('.schedule-day-group');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const dayClusters = document.querySelectorAll('.day-cluster-group');
 
-  if (!tabs.length || !dayGroups.length) return;
+  if (!filterBtns.length || !dayClusters.length) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+  // Preserve chronological all-dates visibility by default
+  dayClusters.forEach(cluster => {
+    cluster.style.display = 'block';
+  });
 
-      const targetDay = tab.getAttribute('data-day');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetFilter = btn.getAttribute('data-filter');
 
-      dayGroups.forEach(group => {
-        if (targetDay === 'all' || group.getAttribute('data-day') === targetDay) {
-          group.style.display = 'block';
-          group.classList.add('tab-fade-in');
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      dayClusters.forEach(cluster => {
+        if (targetFilter === 'all' || cluster.getAttribute('data-cluster') === targetFilter) {
+          cluster.style.display = 'block';
         } else {
-          group.style.display = 'none';
+          cluster.style.display = 'none';
         }
       });
     });
@@ -416,61 +521,61 @@ window.addToCalendar = function(title, startISO, endISO, location, details) {
 window.downloadAllEventsICS = function() {
   const events = [
     {
-      title: "Tel Mandap Ceremony - Niraj & Nikita Wedding",
+      title: "Tel Mandap Ceremony - Neeraj & Nikita Wedding",
       desc: "Traditional Tel Mandap ceremony at Tulsi Marriage Garden, Jaipur",
       start: "20261210T100000",
       end: "20261210T120000"
     },
     {
-      title: "Khanamati Magar / Khamani - Niraj & Nikita Wedding",
+      title: "Khanamati Magar / Khamani - Neeraj & Nikita Wedding",
       desc: "Khanamati Magar ritual and celebratory dinner",
       start: "20261210T180000",
       end: "20261210T210000"
     },
     {
-      title: "Haldi Ceremony - Niraj & Nikita Wedding",
+      title: "Haldi Ceremony - Neeraj & Nikita Wedding",
       desc: "Turmeric blessings and celebratory rituals",
       start: "20261211T100000",
       end: "20261211T130000"
     },
     {
-      title: "Chak Ceremony - Niraj & Nikita Wedding",
+      title: "Chak Ceremony - Neeraj & Nikita Wedding",
       desc: "Chak auspicious ritual",
       start: "20261211T140000",
       end: "20261211T150000"
     },
     {
-      title: "Mahila Sangeet - Niraj & Nikita Wedding",
+      title: "Mahila Sangeet - Neeraj & Nikita Wedding",
       desc: "Musical dance and celebratory evening",
       start: "20261211T150000",
       end: "20261211T190000"
     },
     {
-      title: "Bhat Ceremony - Niraj & Nikita Wedding",
+      title: "Bhat Ceremony - Neeraj & Nikita Wedding",
       desc: "Grand maternal family welcoming and traditional gifts ceremony",
       start: "20261211T210000",
       end: "20261211T233000"
     },
     {
-      title: "Lagan-Tika - Niraj & Nikita Wedding",
+      title: "Lagan-Tika - Neeraj & Nikita Wedding",
       desc: "Formal auspicious tilak ceremony between families",
       start: "20261212T110000",
       end: "20261212T133000"
     },
     {
-      title: "Preetibhoj / Wedding Feast - Niraj & Nikita Wedding",
+      title: "Preetibhoj / Wedding Feast - Neeraj & Nikita Wedding",
       desc: "Royal wedding feast honoring all esteemed guests",
       start: "20261212T191500",
       end: "20261212T233000"
     },
     {
-      title: "Baraat Prasthan - Niraj & Nikita Wedding",
+      title: "Baraat Prasthan - Neeraj & Nikita Wedding",
       desc: "Grand wedding procession with royal music and fanfare",
       start: "20261212T200000",
       end: "20261212T223000"
     },
     {
-      title: "Panigrahan Sanskar (Wedding Vows) - Niraj & Nikita",
+      title: "Panigrahan Sanskar (Wedding Vows) - Neeraj & Nikita",
       desc: "Sacred Saat Phere around holy Agni at auspicious Muhurat",
       start: "20261212T223000",
       end: "20261213T030000"
@@ -479,11 +584,11 @@ window.downloadAllEventsICS = function() {
 
   const venueLoc = "Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India";
 
-  let icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Niraj Nikita Wedding//IN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n";
+  let icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Neeraj Nikita Wedding//IN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n";
 
   events.forEach((ev, idx) => {
     icsContent += "BEGIN:VEVENT\r\n";
-    icsContent += `UID:wedding-event-${idx + 1}-202612@nirajnikita.com\r\n`;
+    icsContent += `UID:wedding-event-${idx + 1}-202612@neerajnikita.com\r\n`;
     icsContent += `DTSTAMP:20261121T120000Z\r\n`;
     icsContent += `DTSTART;TZID=Asia/Kolkata:${ev.start}\r\n`;
     icsContent += `DTEND;TZID=Asia/Kolkata:${ev.end}\r\n`;
@@ -499,7 +604,7 @@ window.downloadAllEventsICS = function() {
   const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
   const link = document.createElement('a');
   link.href = window.URL.createObjectURL(blob);
-  link.setAttribute('download', 'Niraj_Nikita_Wedding_Schedule_2026.ics');
+  link.setAttribute('download', 'Neeraj_Nikita_Wedding_Schedule_2026.ics');
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

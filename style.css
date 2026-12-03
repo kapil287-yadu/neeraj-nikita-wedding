@@ -3070,3 +3070,439 @@ img {
     width: 25px;
   }
 }
+
+/* ==========================================================================
+   1B. STORYBOOK INVITATION REVEAL SEQUENCE (AFTER ROYAL GATE OPENS)
+   ========================================================================== */
+.storybook-reveal-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #471429 0%, #270917 58%, #13040B 100%);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+  padding: 20px;
+}
+
+.storybook-reveal-stage.is-active {
+  display: flex;
+  opacity: 1;
+}
+
+.storybook-reveal-stage.reveal-fadeout {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.reveal-amber-backdrop {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 224, 148, 0.34) 0%, rgba(198, 120, 90, 0.16) 38%, transparent 70%);
+  pointer-events: none;
+  animation: warmAmberBreath 4s ease-in-out infinite;
+}
+
+@keyframes warmAmberBreath {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.reveal-particles-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.reveal-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DD 0%, #E8C068 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(246, 223, 159, 0.75);
+  animation: revealParticleDrift linear infinite;
+}
+
+@keyframes revealParticleDrift {
+  0% { transform: translateY(20px) scale(0.5); opacity: 0; }
+  25% { opacity: 0.9; }
+  80% { opacity: 0.75; }
+  100% { transform: translateY(-90px) scale(1.15); opacity: 0; }
+}
+
+.reveal-center-theatre {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 390px;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+/* ---- Invitation Card & Ornate Royal Envelope Assembly ---- */
+.reveal-envelope-assembly {
+  position: relative;
+  width: 300px;
+  height: 205px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+  transition: opacity 0.7s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storybook-reveal-stage.phase-card .reveal-envelope-assembly,
+.storybook-reveal-stage.phase-envelope .reveal-envelope-assembly {
+  opacity: 1;
+  transform: translateY(10px) scale(1);
+}
+
+.storybook-reveal-stage.phase-couple .reveal-envelope-assembly {
+  opacity: 0;
+  transform: translateY(36px) scale(0.86);
+  transition: opacity 0.55s ease, transform 0.65s ease;
+  pointer-events: none;
+}
+
+.envelope-glow-aura {
+  position: absolute;
+  inset: -38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 155, 0.45) 0%, rgba(198, 161, 91, 0.14) 55%, transparent 75%);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.8s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+
+.storybook-reveal-stage.phase-envelope .envelope-glow-aura {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.envelope-body-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #4E162B 0%, #340B1B 100%);
+  border: 1.5px solid rgba(198, 161, 91, 0.65);
+  border-radius: 12px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.68), inset 0 0 24px rgba(198, 161, 91, 0.14);
+  z-index: 1;
+}
+
+/* Card emerges smoothly forward, then glides inside/above envelope opening */
+.reveal-invitation-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 12px;
+  bottom: 12px;
+  background: linear-gradient(160deg, #FFFDF8 0%, #FAF0DF 100%);
+  border: 1.5px solid #C6A15B;
+  border-radius: 10px;
+  padding: 8px;
+  z-index: 2;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.48), 0 0 24px rgba(246, 223, 159, 0.35);
+  transform: translateY(-68px) scale(0.96) rotateX(10deg);
+  opacity: 0;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.storybook-reveal-stage.phase-card .reveal-invitation-card {
+  opacity: 1;
+  transform: translateY(-62px) scale(1.06) rotateX(0deg);
+}
+
+.storybook-reveal-stage.phase-envelope .reveal-invitation-card {
+  opacity: 1;
+  transform: translateY(-48px) scale(1);
+}
+
+.reveal-card-border {
+  height: 100%;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 12px;
+}
+
+.reveal-card-shloka {
+  font-family: var(--font-hindi);
+  font-size: 0.78rem;
+  color: #7A2340;
+  font-weight: 700;
+}
+
+.reveal-card-ornament {
+  font-size: 0.72rem;
+  color: #C6A15B;
+  letter-spacing: 3px;
+  margin: 2px 0 4px;
+}
+
+.reveal-card-names {
+  font-family: var(--font-cinzel);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #48182E;
+  letter-spacing: 1px;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.reveal-card-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: #7B4A38;
+  margin: 2px 0 6px;
+}
+
+.reveal-card-date {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #541C32;
+  background: rgba(198, 161, 91, 0.22);
+  border: 1px solid rgba(198, 161, 91, 0.5);
+  border-radius: 20px;
+  padding: 3px 12px;
+}
+
+.reveal-card-city {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: #6B4D57;
+  margin: 5px 0 0;
+  letter-spacing: 0.5px;
+}
+
+.envelope-pocket-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, #5F1D36 49.5%, transparent 50%),
+    linear-gradient(205deg, #54172E 49.5%, transparent 50%),
+    linear-gradient(0deg, #4A1327 0%, #641F39 62%, transparent 62.5%);
+  border: 1.5px solid rgba(198, 161, 91, 0.65);
+  box-shadow: inset 0 -10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.envelope-pocket-trim {
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(232, 208, 158, 0.32);
+  border-radius: 9px;
+}
+
+.envelope-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 112px;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  z-index: 4;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.envelope-flap-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #6E223F 0%, #481226 100%);
+  border-top: 2px solid #C6A15B;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.envelope-wax-seal {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FCE8AC 0%, #C6A15B 58%, #8A641E 100%);
+  border: 1.5px solid #FFF3CD;
+  color: #380E21;
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 14px rgba(246, 223, 159, 0.55);
+  transition: opacity 0.3s ease;
+}
+
+.storybook-reveal-stage.phase-envelope .envelope-top-flap {
+  transform: rotateX(172deg);
+  z-index: 0;
+}
+
+.storybook-reveal-stage.phase-envelope .envelope-wax-seal {
+  opacity: 0;
+}
+
+/* ---- Whimsical Hand-Painted Storybook Couple Swinging ---- */
+.reveal-storybook-couple {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(28px) scale(0.88);
+  transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.storybook-reveal-stage.phase-couple .reveal-storybook-couple {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.storybook-arch-vignette {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storybook-couple-svg {
+  width: min(310px, 82vw);
+  height: auto;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+}
+
+.couple-swing-group {
+  transform-origin: 160px 36px;
+  animation: coupleGentleSwing 3.2s ease-in-out infinite;
+}
+
+@keyframes coupleGentleSwing {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.2deg); }
+}
+
+.sb-floating-heart {
+  transform-origin: 158px 109px;
+  animation: heartSoftFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes heartSoftFloat {
+  0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.78; }
+  50% { transform: translateY(-5px) scale(1.12); opacity: 1; }
+}
+
+.storybook-couple-caption {
+  text-align: center;
+  margin-top: -6px;
+}
+
+.sb-caption-names {
+  font-family: var(--font-cinzel);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #FFF7EA;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7), 0 0 18px rgba(232, 198, 123, 0.45);
+}
+
+.sb-caption-date {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--antique-gold-light);
+  letter-spacing: 0.8px;
+  margin-top: 2px;
+}
+
+.reveal-skip-btn {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(36, 9, 22, 0.72);
+  border: 1px solid rgba(232, 208, 158, 0.45);
+  color: var(--antique-gold-light);
+  border-radius: 24px;
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.4s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.storybook-reveal-stage.phase-card .reveal-skip-btn,
+.storybook-reveal-stage.phase-envelope .reveal-skip-btn,
+.storybook-reveal-stage.phase-couple .reveal-skip-btn {
+  opacity: 0.88;
+}
+
+.reveal-skip-btn:hover {
+  opacity: 1;
+  background: rgba(84, 28, 50, 0.9);
+  color: #FFFFFF;
+}
+
+@media (max-width: 480px) {
+  .reveal-envelope-assembly {
+    width: 272px;
+    height: 186px;
+  }
+  .reveal-card-names {
+    font-size: 1.2rem;
+  }
+  .sb-caption-names {
+    font-size: 1.32rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-amber-backdrop,
+  .reveal-particle,
+  .couple-swing-group,
+  .sb-floating-heart,
+  .gold-sparkle-dot,
+  .emblem-tap-cta {
+    animation: none !important;
+  }
+  .palace-door,
+  .reveal-envelope-assembly,
+  .reveal-invitation-card,
+  .envelope-top-flap,
+  .reveal-storybook-couple,
+  .storybook-reveal-stage {
+    transition: opacity 0.25s ease !important;
+  }
+}
