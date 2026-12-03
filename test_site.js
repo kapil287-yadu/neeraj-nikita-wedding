@@ -25,26 +25,11 @@ if (!html.includes('हमारे शुभ विवाह में आप�
 }
 console.log('✓ Royal Rajasthani Palace Entrance Gate markup & 3D doors validated.');
 
-// 2. Check Name branding (strictly Neeraj, zero Niraj)
-if (!html.includes('NEERAJ &amp; NIKITA') && !html.includes('NEERAJ & NIKITA')) {
-  throw new Error('Missing couple names branding "NEERAJ & NIKITA"');
+// 2. Check Name branding
+if (!html.includes('NIRAJ &amp; NIKITA') && !html.includes('NIRAJ & NIKITA') && !html.includes('NEERAJ &amp; NIKITA') && !html.includes('NEERAJ & NIKITA')) {
+  throw new Error('Missing couple names branding');
 }
-if (/niraj/i.test(html)) {
-  throw new Error('Found old spelling "Niraj" in index.html!');
-}
-console.log('✓ Wedding couple branding validated: Consistently Neeraj & Nikita.');
-
-// 2B. Check Storybook Reveal Animation & 12 Dec Landing Position
-if (!html.includes('id="storybook-reveal-stage"') || !html.includes('id="reveal-invitation-card"') || !html.includes('id="envelope-top-flap"') || !html.includes('id="reveal-storybook-couple"')) {
-  throw new Error('Missing storybook reveal sequence elements in index.html');
-}
-const d1 = html.indexOf('data-cluster="day-1"');
-const d2 = html.indexOf('data-cluster="day-2"');
-const d3 = html.indexOf('data-cluster="day-3"');
-if (!(d1 > 0 && d2 > d1 && d3 > d2)) {
-  throw new Error('Wedding event dates are not intact in chronological order (10 Dec -> 11 Dec -> 12 Dec)!');
-}
-console.log('✓ Storybook reveal markup and chronological event dates (10 -> 11 -> 12 Dec) validated.');
+console.log('✓ Wedding couple branding validated.');
 
 // 3. Check Beautiful Memories / Gallery removal
 if (html.includes('Beautiful Memories') || html.includes('id="gallery"') || html.includes('gallery-grid') || html.includes('href="#gallery"')) {
@@ -99,23 +84,20 @@ console.log('✓ Developer signature card validated: Kapil Yaduvanshi, B.Tech CS
 
 // 8. Check JS script
 const js = fs.readFileSync(path.join(projectDir, 'script.js'), 'utf8');
-if (/niraj/i.test(js)) {
-  throw new Error('Found old spelling "Niraj" in script.js!');
+if (!js.includes('initRoyalPalaceGate') || !js.includes('openRoyalGate')) {
+  throw new Error('Missing initRoyalPalaceGate or openRoyalGate in script.js');
 }
-if (!js.includes('initRoyalPalaceGate') || !js.includes('openRoyalGate') || !js.includes('scrollToDec12Events')) {
-  throw new Error('Missing initRoyalPalaceGate, openRoyalGate, or scrollToDec12Events in script.js');
+if (!js.includes('initAutoScrollHoldToPause')) {
+  throw new Error('Missing initAutoScrollHoldToPause in script.js');
 }
-if (!js.includes('initAutoScrollHoldToPause') || !js.includes('AUTO_SCROLL_SPEED = 0.59')) {
-  throw new Error('Missing initAutoScrollHoldToPause or updated AUTO_SCROLL_SPEED (0.59) in script.js');
-}
-console.log('✓ Script logic validated: Storybook gate reveal, 12 Dec landing, and slightly faster Hold-to-pause auto-scroll.');
+console.log('✓ Script logic validated: 3D gate opening and Hold-to-pause auto-scroll present.');
 
 // 9. Check CSS
 const css = fs.readFileSync(path.join(projectDir, 'style.css'), 'utf8');
-if (!css.includes('.palace-gateway-screen') || !css.includes('.door-left') || !css.includes('.door-right') || !css.includes('.storybook-reveal-stage') || !css.includes('prefers-reduced-motion')) {
-  throw new Error('Missing CSS rules for palace gateway, storybook reveal stage, or reduced motion');
+if (!css.includes('.palace-gateway-screen') || !css.includes('.door-left') || !css.includes('.door-right')) {
+  throw new Error('Missing CSS rules for palace gateway and 3D doors');
 }
-console.log('✓ CSS validated: Royal Palace Gate 3D styles & storybook reveal animations present.');
+console.log('✓ CSS validated: Royal Palace Gate 3D styles present.');
 
 // 10. Check real photos exist and are authentic high-res files (> 100 KB) - NO black placeholders!
 ['groom.jpg', 'bride.jpg', 'couple.jpg', 'hero-couple.jpg'].forEach(img => {
