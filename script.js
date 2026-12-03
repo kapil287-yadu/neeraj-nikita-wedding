@@ -3,21 +3,30 @@
  * Royal Rajasthani Palace Experience • 10 - 12 December 2026 | Jaipur, Rajasthan
  * Designed & Developed by Kapil Yaduvanshi (yaduvanshikapil287@gmail.com)
  */
+(function () {
+  if (window.__neerajNikitaInitDone) return;
+  window.__neerajNikitaInitDone = true;
 
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initAudioExperience();
-  initRoyalPalaceGate();
-  initAutoScrollHoldToPause();
-  initContinuousHeroIndicator();
-  initLiveCountdown();
-  initScheduleFilters();
-  initMobileNav();
-  initScrollAnimations();
-});
+  function bootstrapWeddingExperience() {
+    initAudioExperience();
+    initRoyalPalaceGate();
+    initAutoScrollHoldToPause();
+    initContinuousHeroIndicator();
+    initLiveCountdown();
+    initScheduleFilters();
+    initMobileNav();
+    initScrollAnimations();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapWeddingExperience);
+  } else {
+    bootstrapWeddingExperience();
+  }
 
 /* ==========================================================================
    1. BACKGROUND AUDIO EXPERIENCE (USER'S LATEST WEDDING MUSIC TRACK ONLY)
@@ -661,3 +670,4 @@ function initMobileNav() {
     });
   });
 }
+})();
