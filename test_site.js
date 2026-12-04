@@ -25,11 +25,20 @@ if (!html.includes('हमारे शुभ विवाह में आप�
 }
 console.log('✓ Royal Rajasthani Palace Entrance Gate markup & 3D doors validated.');
 
-// 2. Check Name branding
-if (!html.includes('NIRAJ &amp; NIKITA') && !html.includes('NIRAJ & NIKITA') && !html.includes('NEERAJ &amp; NIKITA') && !html.includes('NEERAJ & NIKITA')) {
-  throw new Error('Missing couple names branding');
+// 2. Check Name branding (strictly Neeraj, zero Niraj)
+if (!html.includes('NEERAJ &amp; NIKITA') && !html.includes('NEERAJ & NIKITA')) {
+  throw new Error('Missing couple names branding "NEERAJ & NIKITA"');
 }
-console.log('✓ Wedding couple branding validated.');
+if (/niraj/i.test(html)) {
+  throw new Error('Found old spelling "Niraj" in index.html!');
+}
+console.log('✓ Wedding couple branding validated: Consistently Neeraj & Nikita (zero Niraj).');
+
+// 2B. Check default event filter is Saturday, 12 Dec • Wedding
+if (!html.includes('class="filter-btn highlight-filter active" data-filter="day-3"') || html.includes('class="filter-btn active" data-filter="all"')) {
+  throw new Error('Default active event filter tab must be Saturday, 12 Dec • Wedding (data-filter="day-3")!');
+}
+console.log('✓ Default event tab validated: Saturday, 12 Dec • Wedding is active by default.');
 
 // 3. Check Beautiful Memories / Gallery removal
 if (html.includes('Beautiful Memories') || html.includes('id="gallery"') || html.includes('gallery-grid') || html.includes('href="#gallery"')) {

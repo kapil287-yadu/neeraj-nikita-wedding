@@ -1,5 +1,5 @@
 /**
- * NIRAJ & NIKITA ROYAL WEDDING - INTERACTIVE JAVASCRIPT
+ * NEERAJ & NIKITA ROYAL WEDDING - INTERACTIVE JAVASCRIPT
  * Royal Rajasthani Palace Experience • 10 - 12 December 2026 | Jaipur, Rajasthan
  * Designed & Developed by Kapil Yaduvanshi (yaduvanshikapil287@gmail.com)
  */
@@ -351,26 +351,30 @@ function initLiveCountdown() {
    5. WEDDING SCHEDULE DAY-WISE FILTER TABS
    ========================================================================== */
 function initScheduleFilters() {
-  const tabs = document.querySelectorAll('.schedule-tab-btn');
-  const dayGroups = document.querySelectorAll('.schedule-day-group');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const dayClusters = document.querySelectorAll('.day-cluster-group');
 
-  if (!tabs.length || !dayGroups.length) return;
+  if (!filterBtns.length || !dayClusters.length) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+  function applyFilter(targetDay) {
+    dayClusters.forEach(cluster => {
+      if (targetDay === 'all' || cluster.getAttribute('data-cluster') === targetDay) {
+        cluster.style.display = 'block';
+      } else {
+        cluster.style.display = 'none';
+      }
+    });
+  }
 
-      const targetDay = tab.getAttribute('data-day');
+  // Apply default active tab filter on initial load (Saturday, 12 Dec • Wedding)
+  const initialActive = document.querySelector('.filter-btn.active');
+  applyFilter(initialActive ? initialActive.getAttribute('data-filter') : 'day-3');
 
-      dayGroups.forEach(group => {
-        if (targetDay === 'all' || group.getAttribute('data-day') === targetDay) {
-          group.style.display = 'block';
-          group.classList.add('tab-fade-in');
-        } else {
-          group.style.display = 'none';
-        }
-      });
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter(btn.getAttribute('data-filter'));
     });
   });
 }
@@ -416,61 +420,61 @@ window.addToCalendar = function(title, startISO, endISO, location, details) {
 window.downloadAllEventsICS = function() {
   const events = [
     {
-      title: "Tel Mandap Ceremony - Niraj & Nikita Wedding",
+      title: "Tel Mandap Ceremony - Neeraj & Nikita Wedding",
       desc: "Traditional Tel Mandap ceremony at Tulsi Marriage Garden, Jaipur",
       start: "20261210T100000",
       end: "20261210T120000"
     },
     {
-      title: "Khanamati Magar / Khamani - Niraj & Nikita Wedding",
+      title: "Khanamati Magar / Khamani - Neeraj & Nikita Wedding",
       desc: "Khanamati Magar ritual and celebratory dinner",
       start: "20261210T180000",
       end: "20261210T210000"
     },
     {
-      title: "Haldi Ceremony - Niraj & Nikita Wedding",
+      title: "Haldi Ceremony - Neeraj & Nikita Wedding",
       desc: "Turmeric blessings and celebratory rituals",
       start: "20261211T100000",
       end: "20261211T130000"
     },
     {
-      title: "Chak Ceremony - Niraj & Nikita Wedding",
+      title: "Chak Ceremony - Neeraj & Nikita Wedding",
       desc: "Chak auspicious ritual",
       start: "20261211T140000",
       end: "20261211T150000"
     },
     {
-      title: "Mahila Sangeet - Niraj & Nikita Wedding",
+      title: "Mahila Sangeet - Neeraj & Nikita Wedding",
       desc: "Musical dance and celebratory evening",
       start: "20261211T150000",
       end: "20261211T190000"
     },
     {
-      title: "Bhat Ceremony - Niraj & Nikita Wedding",
+      title: "Bhat Ceremony - Neeraj & Nikita Wedding",
       desc: "Grand maternal family welcoming and traditional gifts ceremony",
       start: "20261211T210000",
       end: "20261211T233000"
     },
     {
-      title: "Lagan-Tika - Niraj & Nikita Wedding",
+      title: "Lagan-Tika - Neeraj & Nikita Wedding",
       desc: "Formal auspicious tilak ceremony between families",
       start: "20261212T110000",
       end: "20261212T133000"
     },
     {
-      title: "Preetibhoj / Wedding Feast - Niraj & Nikita Wedding",
+      title: "Preetibhoj / Wedding Feast - Neeraj & Nikita Wedding",
       desc: "Royal wedding feast honoring all esteemed guests",
       start: "20261212T191500",
       end: "20261212T233000"
     },
     {
-      title: "Baraat Prasthan - Niraj & Nikita Wedding",
+      title: "Baraat Prasthan - Neeraj & Nikita Wedding",
       desc: "Grand wedding procession with royal music and fanfare",
       start: "20261212T200000",
       end: "20261212T223000"
     },
     {
-      title: "Panigrahan Sanskar (Wedding Vows) - Niraj & Nikita",
+      title: "Panigrahan Sanskar (Wedding Vows) - Neeraj & Nikita",
       desc: "Sacred Saat Phere around holy Agni at auspicious Muhurat",
       start: "20261212T223000",
       end: "20261213T030000"
@@ -479,11 +483,11 @@ window.downloadAllEventsICS = function() {
 
   const venueLoc = "Tulsi Marriage Garden, Near Bhairav Circle, Pratap Nagar, Jaipur, Rajasthan, India";
 
-  let icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Niraj Nikita Wedding//IN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n";
+  let icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Neeraj Nikita Wedding//IN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n";
 
   events.forEach((ev, idx) => {
     icsContent += "BEGIN:VEVENT\r\n";
-    icsContent += `UID:wedding-event-${idx + 1}-202612@nirajnikita.com\r\n`;
+    icsContent += `UID:wedding-event-${idx + 1}-202612@neerajnikita.com\r\n`;
     icsContent += `DTSTAMP:20261121T120000Z\r\n`;
     icsContent += `DTSTART;TZID=Asia/Kolkata:${ev.start}\r\n`;
     icsContent += `DTEND;TZID=Asia/Kolkata:${ev.end}\r\n`;
@@ -499,7 +503,7 @@ window.downloadAllEventsICS = function() {
   const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
   const link = document.createElement('a');
   link.href = window.URL.createObjectURL(blob);
-  link.setAttribute('download', 'Niraj_Nikita_Wedding_Schedule_2026.ics');
+  link.setAttribute('download', 'Neeraj_Nikita_Wedding_Schedule_2026.ics');
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
